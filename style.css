@@ -1,0 +1,139 @@
+/* Practical 5 – CityCare Hospital | style.css */
+:root {
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --bg: #f0fdfa;
+  --card: #ffffff;
+  --text: #134e4a;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --ok: #15803d;
+  --ok-bg: #f0fdf4;
+  --err: #b91c1c;
+  --err-bg: #fef2f2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: #1f2937;
+  line-height: 1.55;
+}
+
+code { background: #e6fffa; padding: .05rem .3rem; border-radius: 4px; font-size: .84em; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: var(--teal);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem;
+  padding: .9rem 5%;
+}
+.brand { display: flex; align-items: center; gap: .7rem; }
+.cross {
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  background: #fff;
+  color: var(--teal);
+  font-size: 1.8rem;
+  font-weight: 800;
+  border-radius: 10px;
+}
+.brand strong { display: block; font-size: 1.1rem; }
+.brand small { color: #ccfbf1; }
+.topbar nav a { color: #ccfbf1; margin-left: 1.1rem; text-decoration: none; font-size: .92rem; }
+.topbar nav a:hover { color: #fff; text-decoration: underline; }
+
+/* ---------- Layout ---------- */
+.wrap {
+  max-width: 1150px;
+  margin: 2rem auto;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 1.4rem;
+  align-items: start;
+}
+@media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+
+.intro { grid-column: 1 / -1; }
+.intro h1 { color: var(--teal-dark); font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+.intro p { color: var(--muted); margin-top: .4rem; }
+.ok { color: var(--ok); font-weight: 700; }
+.err { color: var(--err); font-weight: 700; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 22px rgba(15, 118, 110, .08);
+}
+.card h2 {
+  color: var(--teal-dark);
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 2px solid #ccfbf1;
+}
+
+/* ---------- Fields ---------- */
+.field { border: none; margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; font-size: .93rem; margin-bottom: .3rem; }
+.field legend { font-weight: 600; font-size: .93rem; margin-bottom: .4rem; padding: 0; }
+.req { color: var(--err); }
+
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  padding: .62rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fbfdfe;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+
+/* validation states */
+input.valid, select.valid, textarea.valid { border-color: var(--ok); background: var(--ok-bg); }
+input.invalid, select.invalid, textarea.invalid { border-color: var(--err); background: var(--err-bg); }
+
+label.inline { display: inline-flex; align-items: center; gap: .4rem; font-weight: 400; margin-right: 1rem; }
+label.inline input { width: auto; }
+
+.msg { display: block; min-height: 1.05rem; font-size: .82rem; margin-top: .25rem; color: var(--err); }
+.msg.ok { color: var(--ok); }
+
+/* password strength meter */
+.strength { height: 7px; background: #e2e8f0; border-radius: 999px; margin-top: .45rem; overflow: hidden; }
+.strength span { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .25s, background .25s; }
+
+/* ---------- Buttons ---------- */
+.actions { display: flex; gap: .7rem; margin-top: 1.2rem; flex-wrap: wrap; }
+button { font: inherit; font-weight: 700; border-radius: 9px; padding: .7rem 1.6rem; cursor: pointer; }
+.primary { background: var(--teal); color: #fff; border: none; }
+.primary:hover { background: var(--teal-dark); }
+.ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+.ghost:hover { background: #ccfbf1; }
+
+.status { margin-top: 1rem; border-radius: 9px; padding: .9rem 1rem; font-size: .94rem; display: none; }
+.status.show { display: block; }
+.status.ok { background: var(--ok-bg); border: 1px solid var(--ok); color: var(--ok); }
+.status.fail { background: var(--err-bg); border: 1px solid var(--err); color: var(--err); }
+
+/* ---------- Sidebar ---------- */
+.side { display: flex; flex-direction: column; gap: 1.2rem; }
+.side table { width: 100%; border-collapse: collapse; font-size: .87rem; }
+.side th, .side td { border: 1px solid var(--border); padding: .45rem .55rem; text-align: left; vertical-align: top; }
+.side thead th { background: var(--teal); color: #fff; }
+.side ul { margin-left: 1.15rem; font-size: .9rem; color: var(--muted); }
+.side li { margin-bottom: .45rem; }
+
+.footer { text-align: center; color: var(--muted); font-size: .86rem; padding: 1.6rem; }

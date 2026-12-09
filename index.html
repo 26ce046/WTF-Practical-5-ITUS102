@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Practical 5: HTML5 Forms + JavaScript / RegEx Validation – CityCare Hospital -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Front-End Web Developer – CityCare Hospital">
+  <meta name="description" content="Secure online patient registration portal for CityCare Hospital with client-side validation using JavaScript and Regular Expressions.">
+  <title>CityCare Hospital | Patient Registration</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127975;</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="cross">+</span>
+      <div>
+        <strong>CityCare Hospital</strong>
+        <small>Online Patient Registration Portal</small>
+      </div>
+    </div>
+    <nav aria-label="Utility links">
+      <a href="#rules">Validation Rules</a>
+      <a href="#reg-form">Register</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <section class="intro">
+      <h1>New Patient Registration</h1>
+      <p>All fields are validated <strong>on the client side</strong> before submission.
+         Correct entries are marked <span class="ok">green</span>, errors are marked
+         <span class="err">red</span> with a helpful message.</p>
+    </section>
+
+    <!-- ================= REGISTRATION FORM ================= -->
+    <form id="reg-form" class="card" novalidate>
+      <h2>Patient Details</h2>
+
+      <!-- Full name -->
+      <div class="field">
+        <label for="fullname">Full Name <span class="req">*</span></label>
+        <input type="text" id="fullname" name="fullname" placeholder="e.g. Ananya Patel"
+               autocomplete="name" required maxlength="60">
+        <small class="msg" id="fullname-msg"></small>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="you@example.com"
+               autocomplete="email" required maxlength="80">
+        <small class="msg" id="email-msg"></small>
+      </div>
+
+      <!-- Mobile -->
+      <div class="field">
+        <label for="mobile">Mobile Number <span class="req">*</span></label>
+        <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number"
+               inputmode="numeric" required maxlength="10">
+        <small class="msg" id="mobile-msg"></small>
+      </div>
+
+      <!-- Date of birth -->
+      <div class="field">
+        <label for="dob">Date of Birth <span class="req">*</span></label>
+        <input type="date" id="dob" name="dob" required>
+        <small class="msg" id="dob-msg"></small>
+      </div>
+
+      <!-- Gender -->
+      <fieldset class="field">
+        <legend>Gender <span class="req">*</span></legend>
+        <label class="inline"><input type="radio" name="gender" value="female"> Female</label>
+        <label class="inline"><input type="radio" name="gender" value="male"> Male</label>
+        <label class="inline"><input type="radio" name="gender" value="other"> Other</label>
+        <small class="msg" id="gender-msg"></small>
+      </fieldset>
+
+      <!-- Blood group -->
+      <div class="field">
+        <label for="blood">Blood Group</label>
+        <select id="blood" name="blood">
+          <option value="">-- Select --</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+        <small class="msg" id="blood-msg"></small>
+      </div>
+
+      <!-- Address -->
+      <div class="field">
+        <label for="address">Address <span class="req">*</span></label>
+        <textarea id="address" name="address" rows="2" placeholder="House no., street, city, pincode"
+                  required maxlength="160"></textarea>
+        <small class="msg" id="address-msg"></small>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="password">Create Password <span class="req">*</span></label>
+        <input type="password" id="password" name="password"
+               placeholder="Min 8 chars, 1 upper, 1 digit, 1 special" required>
+        <div class="strength" aria-hidden="true"><span id="strength-bar"></span></div>
+        <small class="msg" id="password-msg"></small>
+      </div>
+
+      <!-- Confirm password -->
+      <div class="field">
+        <label for="confirm">Confirm Password <span class="req">*</span></label>
+        <input type="password" id="confirm" name="confirm" placeholder="Re-enter password" required>
+        <small class="msg" id="confirm-msg"></small>
+      </div>
+
+      <!-- File upload -->
+      <div class="field">
+        <label for="idproof">ID Proof (PDF / JPG) <span class="req">*</span></label>
+        <input type="file" id="idproof" name="idproof" accept=".pdf,.jpg,.jpeg,.png" required>
+        <small class="msg" id="idproof-msg"></small>
+      </div>
+
+      <!-- Consent -->
+      <div class="field">
+        <label class="inline">
+          <input type="checkbox" id="consent" name="consent" required>
+          I confirm the information above is correct and consent to treatment.
+        </label>
+        <small class="msg" id="consent-msg"></small>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">Register Patient</button>
+        <button type="reset" class="ghost" id="reset-btn">Reset Form</button>
+      </div>
+
+      <div id="form-status" class="status" role="alert" aria-live="polite"></div>
+    </form>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="side">
+      <section class="card" id="rules">
+        <h2>Validation Rules (RegEx)</h2>
+        <table>
+          <tr><th>Field</th><th>Rule</th></tr>
+          <tr><td>Name</td><td>letters &amp; spaces only</td></tr>
+          <tr><td>Email</td><td><code>^[\w.-]+@[\w-]+\.[a-zA-Z]{2,}$</code></td></tr>
+          <tr><td>Mobile</td><td><code>^[6-9]\d{9}$</code></td></tr>
+          <tr><td>Password</td><td>≥8 chars, uppercase, digit, special</td></tr>
+          <tr><td>DOB</td><td>past date, age ≥ 0</td></tr>
+          <tr><td>File</td><td>≤ 2 MB, pdf/jpg/png</td></tr>
+        </table>
+      </section>
+
+      <section class="card tips">
+        <h2>Security Notes</h2>
+        <ul>
+          <li>Inputs are <strong>trimmed</strong> to remove extra spaces.</li>
+          <li>Invalid characters are rejected by <code>pattern</code> + RegEx.</li>
+          <li>Submission is <strong>blocked</strong> until every rule passes.</li>
+          <li>Client-side checks improve UX &ndash; server-side validation is still required.</li>
+        </ul>
+      </section>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <p>ITUS102 Practical 5 &bull; CityCare Hospital &bull; HTML5 attributes + JavaScript + Regular Expressions</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
